@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar paciente{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4 mb-4">Registrar paciente</h1>
+
+        <form id="patient-form" novalidate>
+          <div class="mb-3">
+            <label for="name" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="name" name="name" maxlength="100">
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <div class="mb-3">
+            <label for="gender" class="form-label">Género</label>
+            <select class="form-select" id="gender" name="gender">
+              <option value="">Selecciona...</option>
+              <option value="M">Masculino</option>
+              <option value="F">Femenino</option>
+            </select>
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <div class="alert alert-danger d-none" id="form-error" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary w-100">Registrar paciente</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const form = document.getElementById("patient-form");
+  const nameInput = document.getElementById("name");
+  const genderSelect = document.getElementById("gender");
+
+  form.addEventListener("submit", async (event) => {
+    // Evita que el navegador envíe el formulario por su cuenta
+    event.preventDefault();
+    clearErrors(form);
+
+    const name = nameInput.value.trim();
+    const gender = genderSelect.value;
+
+    // Validación en el navegador, antes de enviar nada al servidor
+    let valid = true;
+    if (!isNotEmpty(name)) {
+      showFieldError(nameInput, "El nombre es obligatorio.");
+      valid = false;
+    }
+    if (!isNotEmpty(gender)) {
+      showFieldError(genderSelect, "Selecciona un género.");
+      valid = false;
+    }
+    if (!valid) return;
+
+    try {
+      const response = await fetch("/pacientes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, gender }),
+      });
+
+      if (response.status === 201) {
+        const patient = await response.json();
+        window.location.href = response.headers.get("Location") || `/pacientes/${patient.id}`;
+      } else if (response.status === 422) {
+        const data = await response.json();
+        showServerErrors(data.errors);
+      } else {
+        showFormError("No se pudo registrar el paciente. Intenta de nuevo.");
+      }
+    } catch (error) {
+      showFormError("No hay conexión con el servidor.");
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Paciente {{ patient.name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4 mb-4">Datos del paciente</h1>
+
+        <dl class="row mb-4">
+          <dt class="col-sm-4">Nombre</dt>
+          <dd class="col-sm-8">{{ patient.name }}</dd>
+
+          <dt class="col-sm-4">Género</dt>
+          <dd class="col-sm-8">{{ "Masculino" if patient.gender == "M" else "Femenino" }}</dd>
+        </dl>
+
+        <a href="/pacientes/{{ patient.id }}/clasificar" class="btn btn-primary w-100">Clasificar</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

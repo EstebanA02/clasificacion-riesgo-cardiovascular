@@ -18,3 +18,5 @@ models/model.joblib
 # Artefactos de pruebas (se regeneran al correr los tests)
 test.db
 cv_risk.db
+# Checkpoints autogenerados por Jupyter
+.ipynb_checkpoints/

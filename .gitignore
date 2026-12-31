@@ -13,6 +13,7 @@ wheels/
 .atl/
 
 .opencode/
+.claude/settings.local.json
 models/model.joblib
 
 # Artefactos de pruebas (se regeneran al correr los tests)

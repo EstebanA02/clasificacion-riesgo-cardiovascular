@@ -9,12 +9,14 @@ Sistema de software (FastAPI + ML) para clasificación de riesgo cardiovascular.
 - Gestor de paquetes: uv (usar `uv run`, `uv add`, nunca pip)
 
 ## Estructura de carpetas
-- src/<paquete>/
-- api/ # routers FastAPI
-- models/ # modelos SQLAlchemy
-- schemas/ # esquemas Pydantic
-- ml/ # carga del modelo serializado, inferencia
-- templates/ # Jinja2
+- src/app/
+  - api/ # routers FastAPI
+  - services/ # lógica de negocio
+  - models/ # modelos SQLAlchemy
+  - schemas/ # esquemas Pydantic
+  - ml/ # carga del modelo serializado, inferencia
+  - templates/ # Jinja2
+  - static/ # CSS y JS
 - data/ # dataset (no versionar el CSV grande)
 - notebooks/ # EDA y entrenamiento
 - models/ # modelo .joblib serializado
@@ -59,14 +61,14 @@ Cliente-servidor en 3 capas: Frontend (Jinja2/Bootstrap) → Backend (FastAPI, v
 
 ## Comandos
 - Instalar deps: `uv sync`
-- Correr backend: `uv run uvicorn <paquete>.main:app --reload`
+- Correr backend: `uv run uvicorn app.main:app --reload`
 - Tests: `uv run pytest`
 - Notebook: `uv run jupyter lab`
 
 ## Reglas de trabajo
 - No introducir nuevas tablas, campos o nombres sin avisar antes.
 - No agregar dependencias fuera del stack definido sin confirmar.
-- Mantener docstrings/comentarios en español.
+- Escribir en español los docstrings y también los comentarios del código.
 - Todo cambio de esquema o arquitectura debe quedar justificable frente al documento del proyecto (ya aprobado/en revisión por el director).
 
 ## Git / GitHub
